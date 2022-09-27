@@ -1,7 +1,7 @@
 Summary: A text file browser similar to more, but better
 Name: less
-Version: 575
-Release: 4%{?dist}
+Version: 590
+Release: 1%{?dist}
 License: GPLv3+ or BSD
 Source0: https://www.greenwoodsoftware.com/less/%{name}-%{version}.tar.gz
 Source1: lesspipe.sh
@@ -63,6 +63,11 @@ install -p -m 644 %{SOURCE3} $RPM_BUILD_ROOT/etc/profile.d
 %{_mandir}/man1/*
 
 %changelog
+* Tue Apr 19 2022 Honza Horak <hhorak@redhat.com> - 590-1
+- Update to the version 590
+- Also solves the "message overlay" in the terminal
+  Resolves: #2062188
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 575-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
