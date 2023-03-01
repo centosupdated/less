@@ -1,7 +1,7 @@
 Summary: A text file browser similar to more, but better
 Name: less
 Version: 581.2
-Release: 1.1%{?dist}
+Release: 1.2%{?dist}
 License: GPLv3+ or BSD
 Source0: https://www.greenwoodsoftware.com/less/%{name}-%{version}.tar.gz
 Source1: lesspipe.sh
@@ -63,6 +63,9 @@ install -p -m 644 %{SOURCE3} $RPM_BUILD_ROOT/etc/profile.d
 %{_mandir}/man1/*
 
 %changelog
+* Wed Mar 01 2023 Michel Alexandre Salim <salimma@centosproject.org> - 581.2-1.2
+- Rebuild to fix vendor tag
+
 * Wed Oct 13 2021 Justin Vreeland <jvreeland@twitter.com> - 581.2-1.1
 - Bump/Add extraver for aarch64 rebuild
 
