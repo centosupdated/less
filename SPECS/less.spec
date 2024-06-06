@@ -1,7 +1,7 @@
 Summary: A text file browser similar to more, but better
 Name: less
 Version: 458
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv3+
 Group: Applications/Text
 Source: http://www.greenwoodsoftware.com/less/%{name}-%{version}.tar.gz
@@ -19,6 +19,7 @@ Patch9: less-458-less-filters-man.patch
 Patch10: less-458-lesskey-usage.patch
 Patch11: less-458-old-bot-in-help.patch
 Patch12: less-458-use-backslash.patch
+Patch13: less-458-CVE-2024-32487.patch
 URL: http://www.greenwoodsoftware.com/less/
 Requires: groff-base
 BuildRequires: ncurses-devel
@@ -47,6 +48,7 @@ files, and you'll use it frequently.
 %patch10 -p1 -b .lesskey-usage
 %patch11 -p1 -b .oldbothelp
 %patch12 -p2 -b .use-backslash
+%patch13 -p1 -b .CVE-2024-32487
 autoreconf
 
 chmod -R a+w *
@@ -76,6 +78,10 @@ ls -la $RPM_BUILD_ROOT/etc/profile.d
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Tue Apr 23 2024 Matej Mužila <mmuzila@redhat.com> - 458-10
+- Fix CVE-2024-32487
+- Resolves: RHEL-32802
+
 * Thu May 21 2015 Jozef Mlich <jmlich@redhat.com> - 458-9
 - The --use-backslash option documented in the man page
   was missing from online help for less.
